@@ -1,5 +1,5 @@
 from django.db import models
-from django.core.validators import RegexValidator
+from django.core.validators import MinValueValidator, RegexValidator
 
 class Magatzem(models.Model):
     codi_magatzem = models.CharField(
@@ -173,10 +173,9 @@ class Lot(models.Model):
     superior  = models.ForeignKey(Treballador, on_delete=models.RESTRICT, related_name='lots')
     quantitat = models.IntegerField(
         validators=[
-            RegexValidator(
-                regex='^[1-9]+$',
-                message="La quantitat per lot ha de ser un número enter major a 0.",
-                code='invalid_quantity_lot'
+            MinValueValidator(
+                1,
+                message="La quantitat per lot ha de ser un número enter major a 0."
             )
         ]
     )
