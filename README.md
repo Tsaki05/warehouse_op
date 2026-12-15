@@ -1,13 +1,17 @@
 # Magatzem — Sistema de Gestió de Magatzems
 
+[![CI](https://github.com/Tsaki05/warehouse_op/actions/workflows/ci.yml/badge.svg)](https://github.com/Tsaki05/warehouse_op/actions/workflows/ci.yml)
+
 Aplicació web per gestionar magatzems d'una empresa de venda a l'engròs. Permet controlar productes, estoc, lots, comandes i facturació.
 
 ## Tecnologies
 
 - **Backend**: Django 4.2 + Django REST Framework
+- **Frontend**: React + Vite
 - **Base de dades**: PostgreSQL (schema `practica`)
 - **Generació de dades**: Faker
 - **Contenidors**: Docker + Docker Compose
+- **CI**: GitHub Actions (tests del backend amb PostgreSQL, lint i build del frontend)
 
 ## Estructura del projecte
 
@@ -92,6 +96,18 @@ make shell       # Shell de Django
 make logs        # Veure logs
 ```
 
+## Tests
+
+Tests d'API i de model amb el test runner de Django i `APITestCase` de DRF (validacions, restriccions de la base de dades, filtres i serialitzadors niats):
+
+```bash
+make test
+# o sense Docker, des de backend/ (cal un PostgreSQL accessible):
+DB_SCHEMA=public python manage.py test
+```
+
+El CI els executa en cada push i pull request contra un PostgreSQL 15.
+
 ## API REST
 
 Un cop aixecat el servidor, l'API és accessible a:
@@ -105,4 +121,3 @@ Un cop aixecat el servidor, l'API és accessible a:
 ## Autors
 
 - [Tsegaye Fontserè](https://github.com/Tsaki05)
-- [Nom 2](https://github.com/usuari2)
